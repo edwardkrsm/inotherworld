@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Portfolio · Hoàng Mạnh Dũng · ULIS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Sophisticated Dark Theme Palette */
+  --bg: #030712;         /* Very dark slate */
+  --surface: #111827;    /* Dark slate */
+  --border: rgba(255, 255, 255, 0.08);
+  
+  --primary: #3b82f6;    /* Professional Blue */
+  --secondary: #8b5cf6;  /* Deep Indigo */
+  --accent: #06b6d4;     /* Cyan */
+  --success: #10b981;    /* Emerald Green */
+  --warning: #f59e0b;    /* Amber */
+  
+  --text-main: #f8fafc;  /* White/Slate */
+  --text-muted: #94a3b8; /* Cool Gray */
+  
+  /* Font Stack */
+  --fH: 'Outfit', sans-serif;
+  --fB: 'Inter', sans-serif;
+  --fM: 'JetBrains Mono', monospace;
+}
+
+html{background:var(--bg);color:var(--text-main);font-family:var(--fB);scroll-behavior:smooth}
+body{overflow-x:hidden;cursor:none;position:relative}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s, background .3s;box-shadow: 0 0 10px var(--accent);}
+#cur-ring{position:fixed;width:32px;height:32px;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);border:1px solid rgba(6, 182, 212, 0.4);transition:left .1s ease-out,top .1s ease-out,border-color .3s}
+
+/* ── CANVAS ── */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── AMBIENT GLOWS (CSS only) ── */
+.nebula{position:fixed;border-radius:50%;filter:blur(150px);pointer-events:none;z-index:1;opacity:0.15;animation:drift 20s ease-in-out infinite alternate}
+.n1{width:800px;height:800px;background:radial-gradient(circle, var(--secondary), transparent 60%);top:-300px;left:-200px;}
+.n2{width:700px;height:700px;background:radial-gradient(circle, var(--primary), transparent 60%);bottom:-200px;right:-100px;animation-delay:-7s}
+
+@keyframes drift{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(30px,-30px) scale(1.05)}
+}
+
+/* ── GRID PATTERN ── */
+body::after{
+  content:'';position:fixed;inset:0;z-index:2;pointer-events:none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:24px}
+.nav-pill{display:flex;align-items:center;gap:40px;background:rgba(17, 24, 39, 0.7);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:999px;padding:12px 32px;box-shadow: 0 4px 30px rgba(0,0,0,0.5);}
+.nav-logo{font-family:var(--fH);font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--text-main);display:flex;align-items:center;gap:10px}
+.nav-logo .pulse{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent);animation:blink 2s infinite;flex-shrink:0}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s;font-family:var(--fM);font-weight:500;}
+.nav-links a:hover{color:var(--text-main)}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px 120px;position:relative;z-index:10}
+
+/* ── HERO ── */
+#intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:100px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(59, 130, 246, 0.3);background:rgba(59, 130, 246, 0.1);color:var(--primary);font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:32px;font-family:var(--fM);font-weight:500;}
+
+h1{font-family:var(--fH);font-size:clamp(48px,9vw,96px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:16px;}
+.line-gradient{background:linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.hero-sub{font-size:16px;color:var(--text-muted);font-family:var(--fB);font-weight:400;letter-spacing:.02em;margin-bottom:56px}
+.hero-sub .hi{color:var(--accent);font-weight:500;}
+
+.hero-grid{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:center}
+.hero-quote{font-size:16px;line-height:1.8;color:var(--text-muted);border-left:2px solid var(--primary);padding-left:24px;font-weight:300;}
+
+/* ID CARD */
+.id-card{border-radius:16px;padding:32px;position:relative;overflow:hidden;backdrop-filter:blur(20px);background:var(--surface);border:1px solid var(--border);box-shadow: 0 20px 40px rgba(0,0,0,0.4);}
+.id-name{font-family:var(--fH);font-size:24px;font-weight:700;letter-spacing:.02em;margin-bottom:6px;color:var(--text-main)}
+.id-role{font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-family:var(--fM);margin-bottom:24px}
+.id-rows{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--border);padding-top:20px}
+.id-row{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);font-family:var(--fB)}
+.id-row strong{color:var(--text-main);font-weight:500;}
+.id-tags{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:4px;font-family:var(--fM);font-weight:500;}
+.tc{background:rgba(6, 182, 212, 0.1);color:var(--accent);border:1px solid rgba(6, 182, 212, 0.2)}
+.tv{background:rgba(139, 92, 246, 0.1);color:var(--secondary);border:1px solid rgba(139, 92, 246, 0.2)}
+
+/* ── SECTION ── */
+.sec{padding-top:140px}
+.sec-head{display:flex;align-items:center;gap:24px;margin-bottom:48px}
+.sec-head h2{font-family:var(--fH);font-weight:700;font-size:clamp(32px,5vw,48px);letter-spacing:-.01em;color:var(--text-main);}
+.rule{flex:1;height:1px;background:linear-gradient(90deg, var(--border), transparent)}
+
+/* ── MODULE GRID ── */
+.grid6{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+
+.mod{border-radius:16px;padding:32px;cursor:pointer;position:relative;overflow:hidden;transition:all .3s ease;backdrop-filter:blur(12px);background:var(--surface);border:1px solid var(--border);}
+.mod:hover{transform:translateY(-5px);border-color:rgba(59, 130, 246, 0.4);box-shadow:0 15px 35px rgba(0,0,0,0.3), inset 0 0 20px rgba(59, 130, 246, 0.05);}
+
+.mod.locked{opacity:.6;cursor:not-allowed;background:rgba(17, 24, 39, 0.5);}
+.mod.locked:hover{transform:none;border-color:var(--border);box-shadow:none;}
+
+.mod-num{font-family:var(--fH);font-size:40px;font-weight:800;color:rgba(255,255,255,0.05);line-height:1;margin-bottom:16px;transition:color .3s}
+.mod:hover .mod-num{color:rgba(59, 130, 246, 0.2);}
+.mod-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--fM);margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--text-muted);}
+.sdot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.sdot.done{background:var(--success);box-shadow:0 0 8px var(--success)}
+.sdot.wip{background:var(--warning);box-shadow:0 0 8px var(--warning)}
+
+.mod-title{font-family:var(--fH);font-size:22px;font-weight:600;letter-spacing:.01em;color:var(--text-main);margin-bottom:12px;line-height:1.3}
+.mod-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:28px;min-height:60px;font-weight:300;}
+
+.mod-btn{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.1);padding:10px 20px;border-radius:6px;font-family:var(--fM);transition:all .2s;color:var(--text-main);background:rgba(255,255,255,0.03)}
+.mod:not(.locked):hover .mod-btn{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+.mod-lock{font-size:11px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;font-family:var(--fM)}
+
+/* ── REFLECTION ── */
+.reflect-wrap{display:grid;grid-template-columns:1fr 280px;gap:32px;align-items:start}
+.reflect-body{border-radius:16px;padding:40px;position:relative;background:var(--surface);border:1px solid var(--border);}
+.reflect-body p{font-size:15px;line-height:1.8;color:var(--text-muted);margin-bottom:20px;font-weight:300;}
+.reflect-body p:last-child{margin-bottom:0}
+.hl{font-weight:500;color:var(--text-main);}
+
+.score{border-radius:16px;padding:40px;text-align:center;position:relative;background:linear-gradient(180deg, rgba(139, 92, 246, 0.1), var(--surface));border:1px solid var(--border);}
+.score-val{font-family:var(--fH);font-size:56px;font-weight:800;color:var(--text-main);margin-bottom:8px;}
+.score-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--secondary);font-family:var(--fM);margin-bottom:20px;font-weight:600;}
+.score-desc{font-size:13px;color:var(--text-muted);line-height:1.6;font-weight:300;}
+
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(3, 7, 18, 0.9);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+.overlay.open{display:flex}
+.mbox{background:#0f172a;border:1px solid var(--border);border-radius:16px;width:100%;max-width:960px;max-height:90vh;overflow-y:auto;position:relative;box-shadow: 0 25px 50px rgba(0,0,0,0.5);}
+
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;padding:32px 40px 24px; border-bottom:1px solid var(--border);}
+.mlabel{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-family:var(--fM);color:var(--primary);margin-bottom:8px;font-weight:500;}
+.mtitle{font-family:var(--fH);font-size:28px;font-weight:700;color:var(--text-main)}
+.mclose{background:none;border:none;color:var(--text-muted);font-size:32px;cursor:pointer;line-height:1;transition:color .2s;font-family:var(--fB);font-weight:300;}
+.mclose:hover{color:var(--text-main)}
+.mbody{padding:32px 40px}
+.pdf-frame{width:100%;height:600px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#000;margin-bottom:24px}
+.pdf-frame iframe{width:100%;height:100%;border:none}
+.pdf-empty{height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:1px dashed rgba(255,255,255,.2);border-radius:8px;color:var(--text-muted);font-size:14px;}
+.pdf-empty .eicon{font-size:48px}
+.mfooter{display:flex;justify-content:flex-end}
+.mlink{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:var(--primary);color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-family:var(--fM);transition:background .2s}
+.mlink:hover{background:#2563eb;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding-top:40px;margin-top:100px;text-align:center;font-size:11px;letter-spacing:.1em;color:var(--text-muted);text-transform:uppercase;font-family:var(--fM)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#475569;}
+
+/* ANIMATIONS */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .8s cubic-bezier(0.16, 1, 0.3, 1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr}
+  .reflect-wrap{grid-template-columns:1fr}
+  .nav-links{display:none}
+  h1 {font-size: clamp(40px, 12vw, 60px);}
+}
+</style>
+</head>
+<body>
+
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="nav-pill">
+    <div class="nav-logo"><span class="pulse"></span>HMD · ULIS</div>
+    <div class="nav-links">
+      <a href="#intro">Init</a>
+      <a href="#assignments">Modules</a>
+      <a href="#reflection">Status</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="intro">
+  <div class="hero-tag fu">System Boot · ULIS_Portfolio_v6.1</div>
+
+  <h1 class="fu d1 line-gradient">
+    HOÀNG<br>MẠNH DŨNG
+  </h1>
+  <p class="hero-sub fu d2">Sư phạm Tiếng Anh &nbsp;·&nbsp; <span class="hi">ULIS K59</span> &nbsp;·&nbsp; Nhập môn CNS &amp; AI</p>
+
+  <div class="hero-grid fu d3">
+    <p class="hero-quote">
+      Tích hợp Công nghệ số &amp; AI để tối ưu hóa tri thức, sáng tạo nội dung giảng dạy và định hình tư duy giáo dục thế hệ mới tại ULIS-VNU.
+    </p>
+    <div class="id-card">
+      <div class="id-name">Hoàng Mạnh Dũng</div>
+      <div class="id-role">Sư phạm Tiếng Anh · Khoa NNVHA</div>
+      <div class="id-rows">
+        <div class="id-row"><span>MSSV</span><strong>25040049</strong></div>
+        <div class="id-row"><span>Khoá</span><strong>K59</strong></div>
+        <div class="id-row"><span>Ngành</span><strong>Sư phạm Tiếng Anh</strong></div>
+        <div class="id-row"><span>Trường</span><strong>ULIS-VNU</strong></div>
+      </div>
+      <div class="id-tags">
+        <span class="tag tc">Active</span>
+        <span class="tag tv">K59</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="assignments" class="sec">
+  <div class="sec-head fu">
+    <h2>06 Modules</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="grid6">
+
+    <div class="mod" onclick="openM('m1')">
+      <div class="mod-num">01</div>
+      <div class="mod-tag"><span class="sdot done"></span>Hoàn thành</div>
+      <div class="mod-title">Quản lý tệp &amp; thư mục</div>
+      <div class="mod-desc">Cấu trúc hệ thống lưu trữ Cloud khoa học, quy tắc đặt tên tệp tin và tối ưu hóa dữ liệu cá nhân.</div>
+      <span class="mod-btn">View Details →</span>
+    </div>
+
+    <div class="mod locked">
+      <div class="mod-num">02</div>
+      <div class="mod-tag"><span class="sdot wip"></span>Đang thực hiện</div>
+      <div class="mod-title">Tìm kiếm &amp; Đánh giá</div>
+      <div class="mod-desc">Kỹ thuật thẩm định nguồn tin số, lọc nhiễu dữ liệu và xác thực tính học thuật.</div>
+      <span class="mod-lock">Updating...</span>
+    </div>
+
+    <div class="mod locked">
+      <div class="mod-num">03</div>
+      <div class="mod-tag"><span class="sdot wip"></span>Đang thực hiện</div>
+      <div class="mod-title">Viết Prompt hiệu quả</div>
+      <div class="mod-desc">Cấu trúc câu lệnh AI nâng cao: Persona, Task, Context, Format để tối ưu đầu ra GenAI.</div>
+      <span class="mod-lock">Updating...</span>
+    </div>
+
+    <div class="mod locked">
+      <div class="mod-num">04</div>
+      <div class="mod-tag"><span class="sdot wip"></span>Đang thực hiện</div>
+      <div class="mod-title">Hợp tác trực tuyến</div>
+      <div class="mod-desc">Ứng dụng công cụ làm việc nhóm đồng bộ và bất đồng bộ hiệu suất cao trong môi trường số.</div>
+      <span class="mod-lock">Updating...</span>
+    </div>
+
+    <div class="mod locked">
+      <div class="mod-num">05</div>
+      <div class="mod-tag"><span class="sdot wip"></span>Đang thực hiện</div>
+      <div class="mod-title">Sáng tạo nội dung</div>
+      <div class="mod-desc">Thiết kế hình ảnh, video và bài thuyết trình chuyên nghiệp với sự hỗ trợ của trí tuệ nhân tạo.</div>
+      <span class="mod-lock">Updating...</span>
+    </div>
+
+    <div class="mod locked">
+      <div class="mod-num">06</div>
+      <div class="mod-tag"><span class="sdot wip"></span>Đang thực hiện</div>
+      <div class="mod-title">AI có trách nhiệm</div>
+      <div class="mod-desc">Đạo đức AI, quyền riêng tư và các nguyên tắc sử dụng trí tuệ nhân tạo văn minh, bền vững.</div>
+      <span class="mod-lock">Updating...</span>
+    </div>
+
+  </div>
+</section>
+
+<section id="reflection" class="sec">
+  <div class="sec-head fu">
+    <h2>Tổng kết</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="reflect-wrap">
+    <div class="reflect-body">
+      <p>Qua học phần <span class="hl">Nhập môn CNS &amp; AI</span> tại ULIS-VNU, em đã chuyển đổi tư duy từ việc sử dụng công cụ bản năng sang việc <span class="hl">làm chủ hệ thống số</span>. Từ quản lý tệp tin khoa học đến viết Prompt có cấu trúc, mỗi kỹ năng đều mở ra một chiều không gian mới trong cách em tiếp cận việc học.</p>
+      <p>Portfolio này là bằng chứng cho hành trình thích nghi của một sinh viên Sư phạm Tiếng Anh trong kỷ nguyên trí tuệ nhân tạo. Mỗi module là một cột mốc mới trên bản đồ học tập của em.</p>
+      <p>Kỹ năng quan trọng nhất em nhận được là <span class="hl">tư duy làm chủ công nghệ</span>: AI chỉ là công cụ — con người mới là người định hướng và sáng tạo.</p>
+    </div>
+    <div class="score">
+      <div class="score-val">Tốt</div>
+      <div class="score-lbl">Self-Assessment</div>
+      <div class="score-desc">Cam kết hoàn thành trọn vẹn mục tiêu học phần và sẵn sàng ứng dụng tri thức vào thực tiễn giảng dạy.</div>
+    </div>
+  </div>
+</section>
+
+<footer>Portfolio_v6.1 &nbsp;·&nbsp; © 2026 ULIS-VNU &nbsp;·&nbsp; Hoàng Mạnh Dũng &nbsp;·&nbsp; 25040049</footer>
+</div>
+
+<div class="overlay" id="overlay-m1" onclick="outerClose(event,'m1')">
+  <div class="mbox">
+    <div class="mhead">
+      <div>
+        <div class="mlabel">Module 01 · Hoàn thành</div>
+        <div class="mtitle">Quản lý tệp &amp; thư mục</div>
+      </div>
+      <button class="mclose" onclick="closeM('m1')">×</button>
+    </div>
+    <div class="mbody">
+      <div class="pdf-frame"><iframe src="tmpjsn7nt_thao-tac-co-ban-voi-tep-tin-va-thu-muc-.pdf#view=FitH" allow="fullscreen"></iframe></div>
+      <div class="mfooter"><a class="mlink" href="tmpjsn7nt_thao-tac-co-ban-voi-tep-tin-va-thu-muc-.pdf" target="_blank">Mở trong tab mới ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  setTimeout(()=>{ring.style.left=mx+'px';ring.style.top=my+'px'},80);
+});
+document.addEventListener('mousedown',()=>{
+  cur.style.transform='translate(-50%,-50%) scale(1.5)';
+  ring.style.borderColor='#3b82f6';
+});
+document.addEventListener('mouseup',()=>{
+  cur.style.transform='translate(-50%,-50%) scale(1)';
+  ring.style.borderColor='rgba(6, 182, 212, 0.4)';
+});
+
+/* ── MODAL ── */
+function openM(id){document.getElementById('overlay-'+id).classList.add('open');document.body.style.overflow='hidden'}
+function closeM(id){document.getElementById('overlay-'+id).classList.remove('open');document.body.style.overflow=''}
+function outerClose(e,id){if(e.target===e.currentTarget)closeM(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(o=>{o.classList.remove('open');document.body.style.overflow=''})});
+
+/* ── NEURAL NETWORK CANVAS ── */
+(function(){
+  const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+  let W,H,mx=window.innerWidth/2,my=window.innerHeight/2;
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+
+  /* Professional Tech Palette */
+  const COLS=['#3b82f6', '#0ea5e9', '#6366f1', '#94a3b8'];
+
+  const N=100;
+  const pts=Array.from({length:N},()=>({
+    x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,
+    vx:(Math.random()-.5)*.3,
+    vy:(Math.random()-.5)*.3,
+    r:Math.random()*1.5+.5,
+    col:COLS[Math.floor(Math.random()*COLS.length)]
+  }));
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    /* Move particles */
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      
+      /* Subtle mouse repel/attract */
+      const dx2=mx-p.x,dy2=my-p.y,d2=Math.sqrt(dx2*dx2+dy2*dy2);
+      if(d2<150){p.x+=dx2*.01;p.y+=dy2*.01}
+    });
+
+    /* Connections */
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j];
+        const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<100){
+          const al=(1-d/100)*.2;
+          ctx.strokeStyle=`rgba(148, 163, 184, ${al})`;
+          ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+
+    /* Mouse connection rays */
+    pts.forEach(p=>{
+      const dx=mx-p.x,dy=my-p.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<150){
+        const al=(1-d/150)*.3;
+        ctx.strokeStyle=`rgba(59, 130, 246, ${al})`;
+        ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke();
+      }
+    });
+
+    /* Draw Dots */
+    pts.forEach(p=>{
+      ctx.globalAlpha=0.6;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.col;ctx.fill();
+    });
+    ctx.globalAlpha=1;
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
